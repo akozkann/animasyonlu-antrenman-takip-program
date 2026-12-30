@@ -31,9 +31,9 @@ M.pushdown={cam:[68,10,1.12,3.3,.1],lead:'con',mus:['triceps'],sec:['forearm'],
 M.squat={cam:[55,10,.92,3.6,0],lead:'ecc',mus:['quads','glutes'],sec:['adduct','lowback','hams'],
  eq(k){for(const s of[1,-1]){k.box(.07,1.75,.07,s*.6,.87,-.62);k.box(.07,.05,.7,s*.6,.03,-.5)}k.box(1.2,.07,.07,0,1.72,-.62);return k.barbell(.225,p=>p.pt('chest',[0,1.575,-.125]))},
  pose:t=>({root:L3([0,.962,-.02],[0,.5,-.25],t),pitch:L(6,40,t),s1:L(0,-4,t),s2:L(0,-8,t),neck:L(0,-26,t),feet:[.21,.096,0],fy:18,kp:[.42,0,1],hloc:['chest',[.37,1.56,-.1]],ep:[.35,-1,-.5]})};
-M.rdl={cam:[78,8,.88,3.4,0],lead:'ecc',mus:['hams','glutes'],sec:['lowback','forearm'],
- eq:k=>k.barbell(.2),
- pose:t=>({root:L3([0,.962,0],[0,.9,-.27],t),pitch:L(2,76,t),s2:-4,neck:L(0,-30,t),feet:[.12,.096,0],kp:[.1,0,1],hands:L3([.25,.83,.16],[.25,.46,.15],t),ep:[.4,0,-1]})};
+M.kickback={cam:[118,8,.92,3.5,.08],lead:'con',mus:['glutes'],sec:['hams'],
+ eq(k){k.box(.12,2.1,.1,0,1.05,.86);k.box(.6,.04,.6,0,.02,.8);k.stack(.96);for(const s of[1,-1])k.cyl([s*.18,1.12,.7],[s*.18,1.36,.7],.018,'bar');k.cyl([-.2,1.24,.78],[.2,1.24,.78],.02);const cb=k.rod(.006),cf=k.rod(.05,'plate');return p=>{const a=p.ank[0],n=p.knee[0].clone().sub(a).normalize(),t=a.clone().addScaledVector(n,.09),b=a.clone().addScaledVector(n,.03);cf.set([b.x,b.y,b.z],[t.x,t.y,t.z]);cb.set([a.x,a.y+.05,a.z],[0,.14,.8])}},
+ pose:t=>{const a=L(-9,40,t);return{root:[0,.94,-.06],pitch:L(20,27,t),neck:-16,feet:{L:[.1,.925-.835*cos(a),-.05-.835*sin(a)],R:[-.1,.096,-.02]},ffL:L(0,12,t),kp:[.05,0,1],hands:[.18,1.24,.68],ep:[.6,-1,-.1]}}};
 M.legpress={cam:[66,14,.72,3.6,.15],lead:'ecc',mus:['quads'],sec:['glutes','adduct'],
  eq(k){k.box(.44,.1,.8,0,.56,-.47,'pad',45);k.box(.44,.1,.36,0,.16,-.02,'pad',-14);k.box(.5,.05,1.7,0,.03,.15);for(const s of[1,-1]){k.cyl([s*.32,.1,.1],[s*.32,1.3,1.3],.028);k.cyl([s*.32,1.3,1.3],[s*.32,.05,1.0],.028);k.cyl([s*.3,.3,-.02],[s*.3,.42,.06],.016)}
   const g=k.group();k.box(.56,.5,.05,0,0,.045,'steel',0,g);for(const s of[1,-1])for(let i=0;i<2;i++)k.disc(.2,.045,s*(.36+i*.05),0,.12,g);
@@ -69,9 +69,9 @@ M.overhead={cam:[118,12,1.12,3.5,0],lead:'con',mus:['triceps'],sec:['forearm'],
  eq(k){k.box(.36,.09,.42,0,.405,.04,'pad');k.box(.3,.42,.08,0,.68,-.2,'pad',-6);k.box(.08,.36,.4,0,.18,0);k.box(.5,.04,.6,0,.02,0);return k.dumbbell1()},
  pose:t=>{const a=L(118,8,t);return{root:[0,.565,0],pitch:0,feet:[.22,.096,.4],kp:[.15,1,.5],hands:[.045,1.415+.33*cos(a),.0-.33*sin(a)],ep:[.45,.75,1],neck:5}}};
 // ---------- alt B
-M.deadlift={cam:[62,8,.85,3.6,0],lead:'con',mus:['glutes','hams','lowback'],sec:['quads','traps','forearm'],
- eq:k=>k.barbell(.225),
- pose:t=>{const u=ss(0,1,t),h=ss(.25,1,t);return{root:[0,L(.6,.962,u),L(-.3,0,h)],pitch:L(60,1,h),s2:-3,neck:L(-28,0,h),feet:[.12,.096,0],kp:[.12,0,1],hands:[.25,L(.225,.83,t),.15],ep:[.4,0,-1]}}};
+M.seatedcurl={cam:[74,3,.76,3.4,.15],lead:'con',mus:['hams'],sec:['calves'],
+ eq(k){k.box(.42,.1,.42,0,.52,.06,'pad');k.box(.38,.75,.09,0,.95,-.23,'pad',-13);k.box(.1,.5,.4,0,.25,0);k.box(.5,.05,.9,0,.03,0);k.cyl([-.24,.8,.27],[.24,.8,.27],.05,'pad');for(const s of[1,-1])k.cyl([s*.25,.8,.27],[s*.25,.5,.1],.02);const pad=k.rod(.05,'pad'),a1=k.rod(.022),a2=k.rod(.022);return p=>{const[l,r]=p.ank,c=p.ca,y=(l.y+r.y)/2-c[1]*.095+.05*c[2],z=(l.z+r.z)/2-c[2]*.095-.05*c[1];pad.set([.2,y,z],[-.2,y,z]);a1.set([.25,.62,.44],[.25,y,z]);a2.set([-.25,.62,.44],[-.25,y,z])}},
+ pose:t=>{const a=L(6,98,t);return{root:[0,.665,0],pitch:-13,neck:8,feet:[.12,.65-.43*sin(a),.45+.43*cos(a)],ff:-10,kp:[0,1,.35],hands:[.25,.78,.2],ep:[.6,-.2,-1],ca:[0,cos(a),sin(a)]}}};
 M.lunge={cam:[66,8,.88,3.6,-.15],lead:'ecc',mus:['quads','glutes'],sec:['hams','adduct'],
  eq:k=>k.dumbbells('z'),
  pose:t=>{const r=L3([0,.962,0],[0,.52,-.33],t),th=L(0,56,ss(.1,.8,t)),b=toe(-.11,0,L(.13,-.72,ss(0,.9,t)),th);b[1]+=.09*Math.sin(Math.PI*Math.min(1,t/.9));return{root:r,pitch:L(1,9,t),neck:L(0,-5,t),feet:{L:[.11,.096,0],R:b},fpR:th,kp:[.08,0,1],hands:[.27,r[1]-.09+.02*t,r[2]+.02+.09*t],ep:[.3,0,-1]}}};
@@ -101,7 +101,8 @@ M.bike={cam:[66,10,.9,3.7,.05],lead:'loop',dur:1.0,mus:['quads'],sec:['glutes','
  eq(k){k.box(.17,.07,.28,0,.905,-.24,'pad');k.cyl([0,.88,-.24],[0,.36,.02],.03);k.cyl([0,.36,.1],[0,1.05,.5],.035);k.cyl([0,.36,.1],[0,.05,-.45],.035);k.cyl([0,.42,.14],[0,.05,.75],.035);k.cyl([-.25,.04,-.45],[.25,.04,-.45],.03);k.cyl([-.25,.04,.75],[.25,.04,.75],.03);k.cyl([-.25,1.08,.5],[.25,1.08,.5],.018);k.box(.2,.14,.03,0,1.2,.58,'steel',-30);k.disc(.23,.05,0,.36,.55);
   const c1=k.rod(.016),c2=k.rod(.016),p1=k.box(.09,.02,.1,0,0,0,'pad'),p2=k.box(.09,.02,.1,0,0,0,'pad');return(p,ph)=>{for(const[i,c,q]of[[0,c1,p1],[1,c2,p2]]){const s=i?-1:1,a=(ph+(i?.5:0))*2*Math.PI,y=.34+.165*Math.cos(a),z=.1+.165*Math.sin(a);c.set([s*.05,.34,.1],[s*.06,y,z]);q.position.set(s*.11,y,z)}}},
  pose:t=>{const f=(s,o)=>{const a=(t+o)*2*Math.PI;return[s*.11,.34+.165*Math.cos(a)+.115,.1+.165*Math.sin(a)-.06]},q=o=>8+10*Math.sin((t+o)*2*Math.PI-.6);return{root:[0,1.045,-.25],pitch:30,s2:6,neck:-20,feet:{L:f(1,0),R:f(-1,.5)},fpL:q(0),fpR:q(.5),kp:[.05,.5,1],hands:[.21,1.1,.5],ep:[.4,-1,-.3]}}};
-M.rower={cam:[64,12,.62,3.9,.2],lead:'con',dur:2.6,mus:['quads','lats'],sec:['glutes','upback','biceps','hams'],
- eq(k){k.box(.09,.07,2.3,0,.235,.05);k.box(.4,.05,.06,0,.03,-1.0);k.cyl([0,.05,-1],[0,.22,-1],.03);k.box(.5,.05,.06,0,.03,1.1);k.cyl([0,.05,1.1],[0,.6,1.05],.035);k.disc(.27,.14,0,.52,1.12);const seat=k.box(.28,.06,.24,0,.33,0,'pad');for(const s of[1,-1])k.box(.12,.03,.32,s*.12,.24,.66,'steel',-48);const bar=k.rod(.016),cb=k.rod(.006);return p=>{seat.position.z=p.root[2];const[l,r]=p.hand;bar.set([l.x+.09,l.y,l.z],[r.x-.09,r.y,r.z]);cb.set([0,l.y,l.z],[0,.62,.98])}},
- pose:t=>{const g=ss(0,.62,t),b=ss(.3,.85,t),a=ss(.5,1,t),z=L(.16,-.24,g),p=L(26,-20,b),sh=z+.53*sin(p);return{root:[0,.455,z],pitch:p,s2:L(8,-4,b),neck:-p*.4,feet:[.12,.3,.55],fp:L(-20,-42,g),kp:[.12,1,0],hands:[.16,L(.74,.72,a),L(sh+.6,z+.22,a)],ep:[.5,-.3,-1]}}};
+M.elliptical={cam:[60,9,1.04,4.3,.05],lead:'loop',dur:1.15,mus:['quads','glutes'],sec:['hams','calves'],
+ eq(k){k.box(.12,.07,1.9,0,.05,.05);k.box(.6,.05,.09,0,.03,-.88);k.box(.6,.05,.09,0,.03,.98);k.disc(.31,.12,0,.42,.72);k.cyl([0,.1,.55],[0,1.32,.62],.035);k.box(.24,.16,.04,0,1.4,.62,'steel',-25);k.cyl([-.27,.74,.6],[.27,.74,.6],.022);const S=[1,-1].map(()=>({f:k.box(.14,.03,.36,0,0,0,'pad'),b:k.rod(.022,'steel'),r:k.rod(.02,'steel'),h:k.rod(.018)}));
+  return p=>S.forEach((q,i)=>{const s=i?-1:1,a=p.ank[i],h=p.hand[i],y=a.y-.115;q.f.position.set(a.x,y,a.z+.06);const x=s*.27,pz=.6-(h.z-.6)*.62,py=.3;q.b.set([a.x,y-.03,a.z+.2],[x,py,pz]);q.b.position.y-=0;q.r.set([a.x,y-.03,a.z-.1],[s*.12,.12,-.84]);const d=[h.x-x,h.y-.74,h.z-.6];q.h.set([x,py,pz],[h.x+d[0]*.1,h.y+d[1]*.12,h.z+d[2]*.12])})},
+ pose:t=>{const f=(s,o)=>{const a=-(t+o)*2*Math.PI;return[s*.11,.4+.075*Math.sin(a),.0+.2*Math.cos(a)]},h=(s,o)=>[s*.25,1.5,.42-.13*Math.cos(-(t+o)*2*Math.PI)],q=o=>10-10*Math.cos((t+o)*2*Math.PI);return{root:[0,1.215+.01*Math.cos(t*4*Math.PI),-.02],pitch:5,neck:-3,feet:{L:f(1,0),R:f(-1,.5)},fpL:q(0),fpR:q(.5),kp:[.06,0,1],hands:{L:h(1,0),R:h(-1,.5)},ep:[.5,-1,-.3]}}};
 return M})();
